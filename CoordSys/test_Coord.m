@@ -1,0 +1,22 @@
+%% 这是测试 testCoord 的函数
+clear;
+clc;
+x = -0.5;
+y = -0.2;
+z = 0.1;
+delta = 0;
+Psi = 0;
+alpha_TPP = .2;
+chi_e = .4;
+h = 1.2;
+[nu,eta,psi] = C2E(x,y,z);
+[nu_hat,eta_hat,psi_hat] = EB2EG(nu,eta,psi,delta,Psi,alpha_TPP,h,chi_e);
+[nu,eta,psi] = EG2EB(nu_hat,eta_hat,psi_hat,delta,Psi,alpha_TPP,h,chi_e);
+disp('转换前的坐标是');
+disp([x,y,z]);
+disp('相应的椭圆坐标是');
+disp([nu,eta,psi]);
+disp('转换后的椭圆坐标是');
+disp([nu_hat,eta_hat,psi_hat]);
+disp('通过逆变换可以得到的原椭圆坐标是');
+disp([nu,eta,psi]);
