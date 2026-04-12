@@ -11,9 +11,9 @@ function alpha_s = getAlpha_s(vec_angle)
 %% 下面的矩阵是地轴系到体轴系的坐标转换 (xT = TTD * xD 或者 xD = TTD' * xT)
 T1 = [cos(psi),0,-sin(psi);
       0,1,0;
-      sin(psi,0,cos(psi))];
+      sin(psi),0,cos(psi)];
 T2 = [cos(var_theta), sin(var_theta), 0;
-      -sin(var_theta), cos(theta_var),0;
+      -sin(var_theta), cos(var_theta),0;
       0,0,1];
 T3 = [1,0,0;
     0,cos(gamma),sin(gamma);

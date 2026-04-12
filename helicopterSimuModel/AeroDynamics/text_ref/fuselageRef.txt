@@ -1,0 +1,317 @@
+5.2.2.  FUSELAGE MODULE EQUATIONS
+
+==================INPUT/OUTPUT DATA=======================
+
+<INPUT TRANSFER>
+------------------------------------------
+PARAMETER            ORIGIN MODULE
+------------------------------------------
+
+BLCGB                MAIN ROTOR
+FSCGB
+WLCGB
+DWSHMR
+CHIPMR
+AIFMR
+OMGTMR
+RMR
+
+VXGWF                GUST
+VYGWF
+VZGWF
+
+VXB                  MOTION
+VYB
+VZB
+------------------------------------------
+
+<OUTPUT TRANSFER>
+------------------------------------------
+PARAMETER            DESTINATION MODULE
+------------------------------------------
+
+ALFWF                EMPENNAGE
+BETAWF
+
+ALFWF                TAIL ROTOR
+BETAWF
+
+XWF                  MOTION
+YWF
+ZWF
+LWF
+MWF
+NWF
+------------------------------------------
+
+--------INPUT CONSTANTS--------
+
+FSWF = 345.5 ins
+WLWF = 234.0 ins
+BLWF =   0.0 ins
+IWF  =   0.0
+
+--------Notation for the Fuselage Module--------
+
+SYMBOL
+USED IN          PROGRAM
+EQUATIONS        MNEMONIC        UNITS        DESCRIPTION
+
+
+VxWF             VXWF            FT/SEC       Total velocity components at the
+VyWF             VYWF            FT/SEC       fuselage center of gravity
+VzWF             VZWF            FT/SEC
+
+VxIWF            VXIWF           FT/SEC       Rotor wash interference on the
+VyIWF            VYIWF           FT/SEC       fuselage.
+VzIWF            VZIWF           FT/SEC
+
+EKxWF            EKXWF           -            Rotor wash interference factors
+EKyWF            EKYWF           -
+EKzWF            EKYWF           -
+
+DWO              DWSHMR          -            Main rotor uniform downwash.
+ΩT               OMGTMR          RADS/SEC     Rotor speed
+RT               RMR             FT           Rotor radius
+
+qWF              QWF             LB/FT^2      Dynamic pressure at the body
+
+αWF              ALFWF           DEG          Body axis angle of attack
+|αWF|            AFABWF          DEG          ABS (ALFWF)
+αWWF             ALFWWF          DEG          Wing angle of attack
+βWF              BETAWF          DEG          Sideslip angle
+ψWF              PSIWF           DEG          W/T model yaw angle (=-BETAWF)
+|ψWF|            PSABWF          DEG          ABS (PSIWF)
+
+-                SNAFWF                       SIN(ALFWF)
+-                CSAFWF                       COS(ALFWF)
+-                SNBTWF                       SIN(BETAWF)
+-                CSBTWF                       COS(BETAWF)
+
+SYMBOL
+USED IN          PROGRAM
+EQUATIONS        MNEMONIC        UNITS        DESCRIPTION
+
+
+DQFMP            DQFMP           FT^2         Drag coefficient from angle of
+                                              attack
+
+YQFMP            YQFMP           FT^2         Side force coefficient from
+                                              sideslip
+
+LQFMP            LWFMP           FT^2         Lift coefficient from angle of
+                                              attack
+
+RQFMP            RQFMP           FT^3         Rolling moment coefficient from sideslip
+MQFMP            MQFMP           FT^3         Pitching moment coefficient from
+                                              angle of attack
+
+NQFMP            NQFMP           FT^3         Yawing moment coefficient from
+                                              sideslip
+
+
+DDQFMP           DDQFMP          FT^2         Delta drag coefficient from sideslip
+DLQFMP           DLWFMP          FT^2         Delta lift coefficient from sideslip
+DMQFMP           DMQFMP          FT^3         Delta pitching moment coefficient
+                                              from sideslip
+
+
+DQFTOT           DQFTOT          FT^2         Total components of aerodynamic
+YQFTOT           YQFTOT          FT^2         coefficients at the wind tunnel
+LQFTOT           LQFTOT          FT^2         mounting point in wind axes.
+RQFTOT           RQFTOT          FT^3
+MQFTOT           MQFTOT          FT^3
+NQFTOT           NQFTOT          FT^3
+
+
+FSCGB            FSCGB           INS          Fuselage station for the fuselage C.G.
+WLCGB            WLCGB           INS          Waterline station for the fuselage C.G.
+FSWF             FSWF            INS          Fuselage station for tunnel mounting
+                                              point.
+SYMBOL
+USED IN          PROGRAM
+EQUATIONS        MNEMONIC        UNITS        DESCRIPTION
+
+
+WLWF             WLWF            INS          Waterline station for tunnel
+                                              mounting point.
+
+FWT              -               FT           Fuselage longitudinal mounting
+                                              point arm.
+
+WWT              -               FT           Fuselage vertical mounting
+                                              point arm.
+
+BWT              -               FT           Fuselage lateral mounting
+                                              point arm.
+
+XWF'             XWF'            LB           Fuselage aerodynamic component
+YWF'             YWF'            LB           loads in body axes at the C.G.
+ZWF'             ZWF'            LB
+LWF'             LWF'            FT LB
+MWF'             MWF'            FT LB
+NWF'             NWF'            FT LB
+
+XWF                              LB           Fuselage aerodynamic component
+YWF                              LB           loads in body axes at the C.G.
+ZWF                              LB           modified by low speed phasing.
+LWF                              FT LB
+MWF                              FT LB
+NWF                              FT LB
+
+VxgWF            VXGWF           FT/SEC       GUST VELOCITIES AT THE
+VygWF            VYGWF           FT/SEC       FUSELAGE
+VzgWF            VZGWF           FT/SEC
+~                CHIPMR          DEG          Rotor wake skew angle
+
+
+
+========================EXACT MODULE==================================
+
+
+
+--------ROTOR WASH ON THE FUSELAGE-----------
+
+(EK...: Rotor wash interference factors)
+
+VXIWF = EKXWF (DWO . ΩT . RT)
+
+VYIWF = EKYWF (DWO . ΩT . RT)
+
+VZIWF = - EKZWF (DWO . ΩT . RT)
+
+WHERE EKXWF = f(CHIPMR, AAIFMR),  MAP - TABLE 2.5.1
+                                  FIGURE 2.5.1
+
+EKYWF = NO INPUT DATA FOR BLACK HAWK AT THIS TIME
+
+EKZWF = f(CHIPMR, AAIFMR),  MAP - TABLE 2.5.2
+                                  FIGURE 2.5.2.
+
+FUSELAGE VELOCITY COMPONENTS
+
+VXWF = Vxb + Vxgwf + VXIWF
+
+VYWF = Vyb + Vygwf + VYIWF
+
+VZWF = Vzb + Vzgwf + VZIWF
+
+( CONTRIBUTIONS FROM ANGULAR RATES DUE TO MOUNTING POINT OFFSET FROM THE CG ARE IGNORED )
+
+--------ANGLES OF ATTACK AND SIDESLIP-----------
+
+( THE FORMULATION OF THESE EQUATIONS DEPENDS ON THE CONVENTIONAL DEFINITION OF ANGLES IN THE WIND TUNNEL.
+αWF IS MEASURED RELATIVE TO THE TUNNEL FLOOR, ψWF IS THE ANGLE OF THE TUNNEL YAW TABLE. )
+
+αWF = tan^-1 { VZWF / |VXWF| }                         ATTACK
+(ALFWF)
+
+αWWF = αWF + iWF  - NOT APPLICABLE TO BLACK HAWK
+(ALFWWF)
+
+SNAFWF = VWF / (VXWF^2 + VZWF^2)^(1/2)
+
+CSAFWF = VWF / (VXWF^2 + VZWF^2)^(1/2)
+
+βWF = tan^-1 { VYWF / (VXWF^2 + VZWF^2)^(1/2) }       SIDESLIP
+(BETAWF)
+
+- ψWF = -βWF
+(PSIWF)
+
+DYNAMIC PRESSURE
+
+QWF = 1/2 ρ (VXWF^2 + VYWF^2 + VZWF^2)
+
+--------FUSELAGE AERODYNAMIC LOADING COEFFICIENTS-----------
+
+DQFTOT = DQFMP + DDQFMP
+
+YQFTOT = YQFMP
+
+LQFTOT = LQFMP + DLQFMP + DLQD
+
+RQFTOT = RQFMP
+
+MQFTOT = MQFMP + DMQFMP + DMQD
+
+NQFTOT = NQFMP + DNQD
+
+
+WHERE
+
+DQFMP  = f(αWF)                         , TABLE 2.5.3,  FIGURE 2.5.3
+DDQFMP = f(|ψWF|)                       , TABLE 2.5.4,  FIGURE 2.5.4
+YQFMP  = ψWF / |ψWF| · f(|ψWF|)         , TABLE 2.5.5,  FIGURE 2.5.5
+LQFMP  = f(αWF)                         , TABLE 2.5.6,  FIGURE 2.5.6
+DLQFMP = f(ψWF)                         , TABLE 2.5.7,  FIGURE 2.5.7
+RQFMP  = ψWF / |ψWF| · f(|ψWF|)         , TABLE 2.5.8,  FIGURE 2.5.8
+MQFMP  = f(αWF)                         , TABLE 2.5.9,  FIGURE 2.5.9
+DMQFMP = ψWF / |ψWF| · f(|ψWF|)         TABLE 2.5.10, FIGURE 2.5.10
+NQFMP  = f(ψWF)                         , TABLE 2..11, FIGURE 2.5.11
+
+--------frame--------
+GEOMETRY.
+
+FWT = (FSCGB - FSWF)
+      ------------
+           12
+
+WWT = (WLCGB - WLWF)
+      ------------
+           12
+
+BWT = (BLCGB - BLWF)
+      ------------
+           12
+
+--------SIDE SLIP RESOLUTION COEFFICIENTS--------
+
+{SNBTWF CSBTWF    }   DERIVED FROM SINCOS (βWF) ROUTINE
+
+
+TRANSFORMATION OF WIND AXES FORCES AND MOMENTS INTO BODY AXES (AMERICA STANDARD)
+
+NOTE  αWF, βWF ARE NOT EULER ANGLES.
+
+
+[ XWF' ]     [ (cosαWF cosβWF), (cosαWF sinβWF), (-sinαWF) ]   [ -DQFTOT * QWF ]
+[ YWF' ]  =  [ (sinβWF)       , (-cosβWF)      , 0         ]   [ -YQFTOT * QWF ]
+[ ZWF' ]     [ (sinαWF cosβWF), (sinαWF sinβWF), (cosαWF)  ]   [ -LQFTOT * QWF ]
+
+
+[ LWF' ]     [ LWFWWF ]   [ -YWF·WNT + ZWF·BNT ]
+[ MWF' ]  =  [ MWFWWF ] + [ -ZWF·FNT + XWF·WNT ]
+[ NWF' ]     [ NWFWWF ]   [ +YWF·FNT - XWF·BNT ]
+
+
+WHERE VECTOR
+
+[ LWFWWF ]     [ SAME MATRIX]     [  RQFTOT * QWF ]
+[ MWFWWF ]  =  [ AS ABOVE   ]  *  [ -MQFTOT * QWF ]
+[ NWFWWF ]     [            ]     [  NQFTOT * QWF ]
+
+--------LOW SPEED FILTER OF FUSELAGE AERODYNAMICS--------
+
+THIS FILTER IS INTENDED FOR USE WITH PILOT-IN-THE LOOP SIMULATION AND IS AN ATTEMPT TO ELIMINATE PROBLEMS OF HIGH αWF AND βWF OPERATION
+(该过滤器适用于与闭环仿真系统配套使用，旨在解决高 αWF 和 βWF 运行时出现的问题)
+
+* IF |VXWF| > 25 FT/SEC   (XYZLMN)WF = (XYZLMN)'WF
+
+IF |VXWF| ≤ 25 FT/SEC.
+
+* XWF = |VXWF/25| XWF' - αWF/|αWF| {1 - |VXWF/25|} XLS qWF
+
+* YWF = |VXWF/25| YWF' - VYWF/|VYWF| {1 - |VXWF/25|} YLS qWF
+
+* ZWF = |VXWF/25| ZWF' - αWF/|αWF| {1 - |VXWF/25|} ZLS qWF
+
+* LWF = |VXWF/25| LWF' - VYWF/|VYWF| {1 - |VXWF/25|} LLS qWF
+
+* MWF = |VXWF/25| MWF' - αWF/|αWF| {1 - |VXWF/25|} MLS qWF
+
+* NWF = |VXWF/25| NWF' - VYWF/|VYWF| {1 - |VXWF/25|} NLS qWF
+
+* THESE EQUATIONS ARE NOT BEING EXECUTED ON PDP10
+
+

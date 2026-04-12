@@ -1,6 +1,6 @@
 %% 这是alpha_para 所满足的状态空间方程
 
-function dalpha_para = sysInflow(t,inputs,states_inflow,alpha_para)
+function [dalpha_para, chi] = sysInflow(t,inputs,states_inflow,alpha_para)
 %% 首先需要引入 UH60 的相关参数
 ft2m = 0.3048;              % 这是英尺到米的转换
 R = 26.83;                  % 单位：ft         这是旋翼叶片的半斤
@@ -16,6 +16,7 @@ alpha_TPP = states_inflow(1);
     deal(alpha_para(1:(m_max + 1) * n_num) ,alpha_para((m_max + 1) * n_num + 1:(2 * m_max + 1) * n_num));
 lambda = getLambda(m_max,n_num,V_inf,alpha_TPP,alpha_para_c);
 alpha_e = getAlpha_e(V_inf,alpha_TPP,lambda);
+chi = pi / 2 - alpha_e;
 
 %% 计算相关矩阵
 M_c = getM_c(m_max,n_num);

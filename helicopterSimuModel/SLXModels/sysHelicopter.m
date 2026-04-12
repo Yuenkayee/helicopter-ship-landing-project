@@ -22,6 +22,7 @@ dbetas = states(17:20);
 alpha_para = states(21:29);
 vec_vel = states(1:3);
 vec_angle = states(4:6);
+vec_omega = states(7:9);
 
 %% 根据已有的状态量计算 alpha_TPP , alpha_s 以及自由来流的地速 Vgx, Vgz
 alpha_TPP = getAlpha_TPP(vec_vel,beta_1c,beta_1s);
@@ -32,18 +33,25 @@ alpha_s = getAlpha_s(vec_angle);
 states_thrust = [alpha_s;betas;dbetas;Vgx;Vgz];
 thrust = Thurst(t,inputs,states_thrust,alpha_para);
 
-%% 刚体动力学系统，主要描述直升机的刚体运动
-%% 刚体动力学的状态量 x 包含了 Vx,Vy,Vz,var_theta, gamma, psi,omega_x,omega_y,omega_z,x,y,z
-%% 共十二个状态量
-x = states(1:12)';
-[Fm,Mm] = MomentAndForce(beta_1s,beta_1c,thrust);
-inputs_fm = [Fm,Mm];
-dx = RigidBodyDynamics(x,inputs_fm);
-
 %% 有限维入流系统，主要描述桨盘诱导速度分布
 %% 入流系统包含了 alpha_para 的九个状态量
 states_inflow = [alpha_TPP;betas;dbetas;Vgx;Vgz];
-dalpha_para = sysInflow(t,inputs,states_inflow,alpha_para);
+[dalpha_para, chi] = sysInflow(t,inputs,states_inflow,alpha_para);
+
+%% 气动模型
+[ROTOR_para, GUST_para, MOTION_para] = interfaceTrans(thrust, chi, beta_1c, vec_vel, vec_omega);
+[Fmf, ALFWF] = fuselage(ROTOR_para, GUST_para, MOTION_para);
+Mmh = horizontalTail(ROTOR_para, ALFWF, GUST_para, MOTION_para);
+
+%% 刚体动力学系统，主要描述直升机的刚体运动
+%% 刚体动力学的状态量 x 包含了 Vx,Vy,Vz,var_theta, gamma, psi,omega_x,omega_y,omega_z,x,y,z
+%% 共十二个状态量
+x = states(1:12);
+[Fmt,Mmt] = MomentAndForce(beta_1s,beta_1c,thrust);
+Fm = Fmt + Fmf;
+Mm = Mmt + Mmh;
+inputs_fm = [Fm;Mm];
+dx = RigidBodyDynamics(x,inputs_fm);
 
 %% 桨叶挥舞动力学系统，主要描述各桨叶的挥舞运动
 %% 桨叶挥舞系统的状态量[betas,dbetas]一共包含了8个状态量

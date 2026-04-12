@@ -19,7 +19,11 @@ vec_nT = 1 / norm(vec_nT).* vec_nT;
 %% 下面将这个坐标转换到体轴坐标系上
 vec_nT = TTS * vec_nT;
 %% 下面是速度方向的单位矢量在体轴坐标系上的坐标
-vec_nvel = vec_vel / norm(vec_vel);
+if norm(vec_vel) < .01
+    vec_nvel = zeros(3,1);
+else
+    vec_nvel = vec_vel / norm(vec_vel);
+end
 %% 下面计算 alpha_TPP
 alpha_TPP = asin(vec_nT' * vec_nvel);
 end

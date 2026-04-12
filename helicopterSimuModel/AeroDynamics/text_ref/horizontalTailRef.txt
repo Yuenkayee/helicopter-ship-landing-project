@@ -1,0 +1,367 @@
+5.3.2  EMPENNAGE MODULE EQUATIONS
+======================INPUT & OUTPUT======================
+<INPUT TRANSFER>
+------------------------------------------
+PARAMETER            ORIGIN MODULE
+------------------------------------------
+
+FSCGB                MAIN ROTOR
+WLCGB
+BLCGB
+DWSHMR
+CHIPMR
+AIFMR
+OMGTMR
+RMR
+
+ALFWF                FUSELAGE
+BETAWF
+
+IHT                  FLIGHT CONTROL
+IVT
+
+VXGH1                GUST
+VYGH1
+VZGH1
+VXGV1
+VYGV1
+VZGV1
+
+VXB                  MOTION
+VYB
+VZB
+P
+Q
+R
+------------------------------------------
+
+<OUTPUT TRANSFER>
+------------------------------------------
+PARAMETER            DESTINATION MODULE
+------------------------------------------
+
+XT                   MOTION
+YT
+ZT
+LT
+MT
+NT
+------------------------------------------
+
+======================CONSTANT======================
+<INPUT CONSTANTS>
+
+FSH1 = 700.1 ins
+WLH1 = 244.0 ins
+BLH1 = 0
+SAH1 = 45.0
+IH1  = CALCULATED IN THE CONTROL SYSTEM
+
+
+FSV1 = 695.0
+WLV1 = 273.0
+BLV1 = 0.0
+SAV1 = 32.3
+IV1  = 0.0
+
+======================NOTATION FOR THE EMPENNAGE MODULE======================
+
+SYMBOL
+USED IN          PROGRAM
+EQUATIONS        MNEMONIC        UNITS        DESCRIPTION
+
+
+FSH1             FSH1            INS          Fuselage station for horizontal
+                                              tail C.P.
+
+FSCGb            FSCGB           INS          Fuselage station for CG
+
+FHT1             KH              FT
+
+WLH1             WLH1            INS          Waterline station for horizontal
+                                              tail C.P.
+
+WLCGB            WLCGB           INS          Waterline station for CG
+
+WHT1             KH+1            FT
+
+BLH1             BLH1            INS          Buttline station for Horizontal
+                                              tail C.P.
+
+BLCGB            BLCGB           INS          Buttline station for CG
+
+BHT              KH+2            FT
+
+EKXH1            EKXH1           ND           Rotor wash factors
+EKTH1            EKYH1           ND
+EKZH1            EKZH1           ND
+
+χPMR             CHIPMR          DEG          Rotor Wake Skew angle
+a1FMR            AALFMR          DEG          Rotor longitudinal flapping
+DWSHMR           DWSHMR          ND           Rotor uniform downwash
+ΩT               OMGTMR          RADS/SEC     Trim rotor speed
+RT               RMR             FT           Rotor radius
+
+VXMRH1           VXMRH1          FT/SEC       Rotor interference velocity at the
+VYMRH1           VYMRH1          FT/SEC       Horizontal tail.
+VZMRH1           VZMRH1          FT/SEC
+
+QH1QWF           QH1QWF          ND           Horizontal tail dynamic pressure
+                                              ratio
+
+αWF              ALFWF           DEG          Fuselage angle of attack.
+ψWF              PSIWF           DEG          Fuselage heading
+βWF              BETAWF          DEG          Fuselage sideslip.
+
+SYMBOL
+USED IN          PROGRAM
+EQUATIONS        MNEMONIC        UNITS        DESCRIPTION
+
+
+KQH1             KQH1            ND
+
+EPSH1            EPSH1           DEG          Downwash angle
+
+Vxb              VXB             FT/SEC       Fuselage X axis velocity
+
+VZWFH1           VZWFH1          FT/SEC       Fuse/Tail downwash velocity
+
+VxIH1            VXIH1           FT/SEC       Horizontal tail total interference
+VyIH1            VYIH1           FT/SEC       velocity
+VzIH1            VZIH1           FT/SEC
+
+p                p               RADS/SEC     Body axes angular rates.
+q                q               RADS/SEC
+r                r               RADS/SEC
+
+VxH1             VXH1            FT/SEC       Total velocity at the horizontal
+VyH1             VYH1            FT/SEC       tail.
+VzH1             VZH1            FT/SEC
+
+VxGH1            VXGH1           FT/SEC       Gust velocity at the horizontal
+VyGH1            VYGH1           FT/SEC       tail.
+VzGH1            VZGH1           FT/SEC
+
+ρ                RHO             SLUG/FT^3    Air density.
+
+qH1              QH1             LB/FT^2      Dynamic pressure at the
+                                              horizontal tail
+
+αH1              ALFH1           DEG          Body axis angle of attack
+αHH1             ALFHH1          DEG          Total tail angle of attack
+βH1              BETH1           DEG          Sideslip angle
+
+SYMBOL
+USED IN          PROGRAM
+EQUATIONS        MNEMONIC        UNITS        DESCRIPTION
+
+
+VXMRV1           VXMRV1          FT/SEC       Rotor interference velocities
+VYMRV1           VYMRV1          FT/SEC
+VZMRV1           VZMRV1          FT/SEC
+
+SIGV1            SIGV1           DEG          Fuselage sidewash angle
+VYWFV1           VYWFV1          FT/SEC       Fuselage sidewash velocity
+
+VXV1             VXV1            FT/SEC       Total velocity at the vertical
+VYV1             VYV1            FT/SEC       tail.
+VZV1             VZV1            FT/SEC
+
+VXGV1            VXGV1           FT/SEC       Gust velocity at the vertical
+VYGV1            VYGV1           FT/SEC       tail.
+VZGV1            VZGV1           FT/SEC
+
+VXIV1            VXIV1           FT/SEC       Interference velocity at the
+VYIV1            VYIV1           FT/SEC       vertical tail.
+VZIV1            VZIV1           FT/SEC
+
+QV1              QV1             LB/FT^2      Dynamic pressure at the vertical
+                                              tail.
+
+αV1              ALFV1           DEG          Angle of attack
+βV1              BETV1           DEG          Sideslip
+βVV1             BETVV1          DEG          Total sideslip angle
+
+-                SNAFV1          -            SIN(ALFV1)
+-                CSAFV1          -            COS(ALFV1)
+-                SNBTV1          -            SIN(BETV1)
+-                CSBTV1          -            COS(BETV1)
+
+SYMBOL
+USED IN          PROGRAM
+EQUATIONS        MNEMONIC        UNITS        DESCRIPTION
+
+
+-                SNAFH1          -            SIN(ALFH1)
+-                CSAFH1          -            COS(ALFH1)
+-                SNBTH1          -            SIN(BETH1)
+-                SCBTH1          -            COS(BETH1)
+
+CLH1             CLH1            ND           Coef of lift
+CDH1             CDH1            ND           Coef of drag.
+
+XH1              XH1             LB           Horizontal tail forces and
+YH1              YH1             LB           moments
+ZH1              ZH1             LB
+LH1              LH1             FT LB
+MH1              MH1             FT LB
+NH1              NH1             FT LB
+
+FSV1             FSVT1           INS          Fuselage Station for the vertical
+                                              tail C.P.
+
+FVT1             KV              FT           Waterline Station for the vertical
+                                              tail C.P.
+WLV1             WLVT1           INS
+BLV1             BLVT1           INS          Buttline Station for the vertical
+                                              tail C.P.
+BVT1             KV+2            FT.
+
+EKXV1            EKXV1           -            Rotor wash factors
+EKYV1            EKYV1           -
+EKZV1            EKZV1           -
+
+SYMBOL
+USED IN          PROGRAM
+EQUATIONS        MNEMONIC        UNITS        DESCRIPTION
+
+
+QV1QWF           QV1QWF          -            Dynamic pressure ratio, ratio
+KQV1             KQV1            -            SQRT (dynamic pressure ratio)
+CLV1             CLV1            ND           Coef of lift
+CDV1             CDV1            ND           Coef of drag
+
+XV1              XV1             LB           Vertical tail forces and moments
+YV1              YV1             LB
+ZV1              ZV1             LB
+LV1              LV1             FT LB
+MV1              MV1             FT LB
+NV1              NV1             FT LB
+
+XT               -               LB           Total Empennage forces and moments
+YT               -               LB
+ZT               -               LB
+LT               -               FT LB
+MT               -               FT LB
+NT               -               FT LB
+
+
+======================EXACT MODEL======================
+
+
+----------------HORIZONTAL TAIL PANEL----------------
+
+GEOMETRY
+
+FHT1 = (FSH1 - FSCGB)
+       -------------
+            12
+
+WHT1 = (WLH1 - WLCGB)
+       -------------
+            12
+
+BHT1 = (BLH1 - BLCGB)
+       -------------
+            12
+
+
+----------------INTERFERENCE VELOCITIES----------------
+
+<- FROM THE MAIN ROTOR ->
+
+EKXH1 = f(CHIPMR, AALFMR)                    , MAP - EXH1MP
+                                              TABLE 3.5.1
+                                              FIGURE 3.5.1
+
+VXMRH1 = DWSHMR ΩT RT EKXH1
+
+EKYH1 = f(CHIPMR, AALFMR) , NO INPUT FOR BLACK HAWK AT
+                        THIS TIME
+
+VYMRH1 = DWSHMR ΩT RT . EKYH1
+
+EKZH1 = f(CHIPMR, AALFMR)                    , MAP - EZH1MP
+                                              TABLE 3.5.2
+                                              FIGURE 3.5.2
+
+VZMRH1 = -DWSHMR . ΩT RT . EKZH1
+
+<- FROM THE FUSELAGE ->
+
+(DYNAMIC PRESSURE RATIO)
+
+QH1QWF = f(αWF)                    , MAP - QH1MP
+                                       TABLE 3.5.3
+                                       FIGURE 3.5.3
+
+KQH1 = (QH1QWF)^1/2
+
+
+(DOWNWASH COMPONENT)
+
+EPSH1 = f(αWF)                     , MAP - EPH1MP
+                                       TABLE 3.5.4
+                                       FIGURE 3.5.4.
+
+VZNFH1 = - VXB / 57.3 · EPSH1 · KQH1
+
+EPSH1 DELAYED BY (FSH1 - FSCGb) / (12 * VXB) SECS
+
+
+(TOTAL INTERFERENCE VELOCITIES)
+
+VXIH1 = VXMRH1
+
+VYIH1 = VYMRH1
+
+VZIH1 = VZMRH1 + VZNFH1
+
+(LOCAL VELOCITY AT THE HORIZONTAL TAIL PANEL)
+
+VXH1 = (Vxb + VxgH1) KQH1 - q WHT1 + r BHT1 + VXIH1
+
+VYH1 = (Vyb + VygH1) KQH1 + p WHT1 - r FHT1 + VYIH1
+
+VZH1 = (Vzb + VzgH1) KQH1 + q FHT1 - p BHT1 + VZIH1
+
+
+(DYNAMIC PRESSURE AT THE HORIZONTAL TAIL)
+
+QH1 = 1/2 ρ (VXH1^2 + VYH1^2 + VZH1^2)
+
+
+(LOCAL ANGLE OF THE FLOW AT THE HORIZONTAL TAIL)
+
+Sin αH1 = VZH1 / (VXH1^2 + VZH1^2)1/2
+
+Cos αH1 = VXH1 / (VXH1^2 + VZH1^2)1/2
+
+αH1 = tan^-1 { VZH1 / |VXH1| }
+
+αHH1 = iH1 + αH1
+
+βH1 = tan^-1 { VYH1 / (VXH1^2 + VZH1^2)1/2 }
+
+{Sin βH1  Cos βH1    } DERIVED FROM SINCOS (βH1) ROUTINE
+
+
+(HORIZONTAL TAIL LIFT AND DRAG COEFFICIENTS)
+
+CLH1 = f(αHH1)        , MAP - CLH1MP, TABLE 3.5.5, FIGURE 3.5.5
+
+CDH1 = f(|αHH1|)      , MAP - CDH1MP, TABLE 3.5.6, FIGURE 3.5.6
+
+
+(BODY AXES FORCES AND MOMENTS ABOUT THE CG)
+
+[ XH1 ]     [ (cosαH1 cosβH1)   (cosαH1 sinβH1)   (-sinαH1)]   [ -QH1 · SAH1 · CDH1 ]
+[ YH1 ]  =  [ (sinβH1)          (-cosβH1)         0        ]   [         0          ]
+[ ZH1 ]     [ (sinαH1 cosβH1)   (sinαH1 sinβH1)   (cosαH1) ]   [ -QH1 · SAH1 · CLH1 ]
+
+
+LH1 = YH1 (WHT1) - ZH1 (BHT1)
+
+MH1 = -XH1 (WHT1) + ZH1 (FHT1)
+
+NH1 = -YH1 (FHT1) + XH1 (BHT1)
